@@ -1,0 +1,23 @@
+[project]
+name = "cicd-cctray"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Javier Matias-Cabrera",email = "javier@javiermatias.com"}
+]
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi[standard-no-fastapi-cloud-cli] (>=0.127.1,<0.128.0)",
+    "httpx (>=0.28.1,<0.29.0)",
+    "pyyaml (>=6.0.3,<7.0.0)",
+    "flask (>=3.1.2,<4.0.0)",
+    "requests (>=2.32.5,<3.0.0)"
+]
+
+[tool.poetry]
+packages = [{include = "cicd", from = "src"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

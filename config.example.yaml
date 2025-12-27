@@ -1,0 +1,29 @@
+server:
+  listen: "0.0.0.0"
+  port: 8080
+
+cache_ttl_seconds: 15
+
+accounts:
+  acctA:
+    token_env: "GH_TOKEN_ACCTA"
+    api_base_url: "https://api.github.com"
+    api_version: "2022-11-28"
+  acctB:
+    token_env: "GH_TOKEN_ACCTB"
+    api_base_url: "https://api.github.com"
+    api_version: "2022-11-28"
+
+targets:
+  # Workflow-level (recommended)
+  - account: "acctA"
+    owner: "org-or-user-a"
+    repo: "repo-one"
+    workflow: "ci.yml"     # workflow file name OR workflow id
+    name: "org-a/repo-one :: ci"
+
+  # Repo-level (latest run across all workflows)
+  - account: "acctB"
+    owner: "org-or-user-b"
+    repo: "repo-two"
+    name: "org-b/repo-two :: latest"

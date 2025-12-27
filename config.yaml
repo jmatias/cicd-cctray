@@ -1,0 +1,25 @@
+server:
+  listen: "0.0.0.0"
+  port: 8080
+
+cache_ttl_seconds: 15
+
+accounts:
+  jmatias:
+    token_env: "GITHUB_TOKEN"
+    api_base_url: "https://api.github.com"
+    api_version: "2022-11-28"
+
+targets:
+  # Workflow-level (recommended)
+#  - account: "jmatias"
+#    owner: "jmatias"
+#    repo: "cicd-strawman"
+#    name: "cicd-strawman"
+
+  # Repo-level (latest run across all workflows)
+  - account: "jmatias"
+    workflow: "main-pipeline.yml"
+    owner: "jmatiascabrera"
+    repo: "podinfo"
+    name: "jmatiascabrera/podinfo"

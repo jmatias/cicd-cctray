@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gh-cctray
+  namespace: gh-cctray
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gh-cctray
+  template:
+    metadata:
+      labels:
+        app: gh-cctray
+    spec:
+      containers:
+        - name: gh-cctray
+          image: ghcr.io/YOUR_ORG/gh-cctray:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: CONFIG_PATH
+              value: /etc/gh-cctray/config.yaml
+          envFrom:
+            - secretRef:
+                name: gh-cctray-secrets
+          volumeMounts:
+            - name: config
+              mountPath: /etc/gh-cctray
+              readOnly: true
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 2
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 20
+      volumes:
+        - name: config
+          configMap:
+            name: gh-cctray-config
